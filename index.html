@@ -657,10 +657,19 @@ a.ch:hover .ch__handle,a.ch:hover .ch__go,a.ch:active .ch__handle,a.ch:active .c
 /* 13 breakpoints */
 @media (max-width:380px){
   .hdr{gap:8px}
-  .hdr__mark{font-size:13px;letter-spacing:.16em}
+  .hdr__mark{font-size:13px;letter-spacing:.14em;white-space:nowrap}
+  .hdr__home{width:14px;height:14px}
   .hdr__right{gap:8px}
   .hdr__lang{font-size:9px;letter-spacing:.1em}
   .lang-btn{min-width:28px;min-height:30px;padding:7px 3px 5px}
+  .hdr__menu{padding:6px 8px 5px;letter-spacing:.14em}
+}
+@media (max-width:340px){
+  .hdr__mark{font-size:11px;letter-spacing:.1em;gap:6px}
+  .hdr__lang{font-size:8px;letter-spacing:.06em}
+  .lang-btn{min-width:24px;padding:7px 2px 5px}
+  .lang-sep{padding:0}
+  .hdr__menu{padding:5px 6px 4px;letter-spacing:.1em}
 }
 @media (min-width:600px){
   .form__grid{grid-template-columns:1fr 1fr}
