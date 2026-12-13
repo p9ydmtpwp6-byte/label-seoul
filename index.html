@@ -173,6 +173,9 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
   backdrop-filter:saturate(140%) blur(6px);
 }
 .hdr__mark{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
   font-family:var(--display);
   font-size:15px;
   font-weight:700;
@@ -182,6 +185,7 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
   line-height:1;
   padding:6px 0;
 }
+.hdr__home{display:block;width:15px;height:15px;flex:none}
 body[data-page="hub"] .hdr__mark{opacity:0;pointer-events:none}
 .hdr__right{display:flex;align-items:center;gap:16px}
 .hdr__meta{font-family:var(--display);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
@@ -201,6 +205,33 @@ body[data-page="hub"] .hdr__mark{opacity:0;pointer-events:none}
 }
 .hdr__menu i{display:block;width:14px;height:5px;border-top:1px solid currentColor;border-bottom:1px solid currentColor;font-style:normal}
 .hdr__menu:hover{background:var(--black);color:var(--white)}
+.hdr__lang{
+  display:inline-flex;
+  align-items:center;
+  gap:0;
+  font-family:var(--display);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  line-height:1;
+  color:var(--black);
+}
+.lang-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:34px;
+  min-height:32px;
+  padding:8px 5px 6px;
+  color:#777;
+  border-bottom:1px solid transparent;
+  transition:color .18s var(--ease),border-color .18s var(--ease);
+}
+.lang-btn:hover{color:var(--black)}
+.lang-btn.is-active{color:var(--black);font-weight:700;border-bottom:1px solid var(--black)}
+.lang-btn:active{color:var(--black)}
+.lang-sep{color:var(--line-2);font-weight:400;padding:0 1px;-webkit-user-select:none;user-select:none}
 
 /* 05 menu overlay */
 .menu{
@@ -488,6 +519,43 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
 .contact__text{font-size:14px;color:var(--body);line-height:1.65;max-width:28em}
 .contact__hint{font-size:11.5px;color:var(--faint);margin-top:6px}
 
+/* official channels */
+.channels{margin-top:clamp(26px,4vw,34px);border-top:1px solid var(--ink)}
+.channels__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.ch{
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr) 22px;
+  align-items:center;
+  gap:12px;
+  padding:15px 2px;
+  border-bottom:1px solid var(--line);
+  transition:background .22s var(--ease),color .22s var(--ease),padding .22s var(--ease);
+}
+.ch__icon{display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+.ch__icon svg{display:block;width:18px;height:18px}
+.ch__name{font-family:var(--display);font-size:clamp(17px,4.2vw,22px);font-weight:600;letter-spacing:.01em;text-transform:uppercase;color:var(--ink);line-height:1.1}
+.ch__handle{display:block;font-family:var(--font);font-size:11px;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--faint);margin-top:4px}
+.ch__go{font-size:12px;color:var(--faint);text-align:right}
+a.ch:hover,a.ch:active{background:var(--black);color:var(--white);padding-left:12px;padding-right:12px}
+a.ch:hover .ch__name,a.ch:active .ch__name,a.ch:hover .ch__icon,a.ch:active .ch__icon{color:var(--white)}
+a.ch:hover .ch__handle,a.ch:hover .ch__go,a.ch:active .ch__handle,a.ch:active .ch__go{color:rgba(255,255,255,.62)}
+
+.foot__social{display:flex;align-items:center;gap:14px}
+.foot__link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 0;
+  font-family:var(--display);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--faint);
+  transition:color .18s var(--ease);
+}
+.foot__link svg{display:block;width:14px;height:14px}
+.foot__link:hover{color:var(--black)}
+
 .formblock{margin-top:clamp(30px,5vw,44px)}
 .form{border-top:1px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;gap:16px}
 .form[hidden]{display:none!important}
@@ -587,6 +655,13 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
 .site-footer__in span{white-space:nowrap}
 
 /* 13 breakpoints */
+@media (max-width:380px){
+  .hdr{gap:8px}
+  .hdr__mark{font-size:13px;letter-spacing:.16em}
+  .hdr__right{gap:8px}
+  .hdr__lang{font-size:9px;letter-spacing:.1em}
+  .lang-btn{min-width:28px;min-height:30px;padding:7px 3px 5px}
+}
 @media (min-width:600px){
   .form__grid{grid-template-columns:1fr 1fr}
   .form__grid .field--wide{grid-column:1 / -1}
@@ -621,64 +696,70 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
 <body data-page="hub" class="is-splashing">
 
 <!-- 03 splash -->
-<div class="splash" id="splash" role="group" aria-label="레이블서울 시작 화면">
+<div class="splash" id="splash" role="group" aria-label="레이블서울 시작 화면" data-i18n-aria="splash.aria">
   <div class="splash__top">
     <span>Est. 2026</span>
-    <span>Seoul, KR</span>
+    <span data-i18n="splash.loc">Seoul, KR</span>
   </div>
   <div class="splash__bottom">
     <div class="splash__readout">
-      <span class="splash__label">Loading Label Seoul Experience</span>
+      <span class="splash__label" data-i18n="splash.loading">Loading Label Seoul Experience</span>
       <span class="splash__pct" id="splashPct">00</span>
     </div>
-    <div class="splash__bar" id="splashBar" role="progressbar" aria-label="사이트 불러오는 중" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="splash__bar" id="splashBar" role="progressbar" aria-label="사이트 불러오는 중" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-aria="splash.bar">
       <span class="splash__fill" id="splashFill"></span>
     </div>
-    <button class="splash__enter" id="splashEnter" type="button" onclick="if(window.labelSeoulEnter){window.labelSeoulEnter();}">Tap to Enter →</button>
-    <span class="splash__sub">Independent Music Label · Music &amp; Audio Publishing</span>
+    <button class="splash__enter" id="splashEnter" type="button" onclick="if(window.labelSeoulEnter){window.labelSeoulEnter();}" data-i18n="splash.enter">Tap to Enter →</button>
+    <span class="splash__sub" data-i18n="splash.sub">Independent Music Label · Music &amp; Audio Publishing</span>
   </div>
 </div>
 
 <!-- 04 header -->
 <header class="hdr" id="hdr">
-  <button class="hdr__mark" type="button" data-view="hub">LABEL SEOUL</button>
+  <button class="hdr__mark" type="button" data-view="hub"><svg class="hdr__home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.2h4V20"/></svg>LABEL SEOUL</button>
   <div class="hdr__right">
-    <span class="hdr__meta">Seoul, KR</span>
-    <button class="hdr__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><i aria-hidden="true"></i>Index</button>
+    <div class="hdr__lang" role="group" aria-label="언어" data-i18n-aria="hdr.langAria">
+      <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">KR</button>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">JP</button>
+    </div>
+    <button class="hdr__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기" data-i18n-aria="hdr.menuAria"><i aria-hidden="true"></i><span data-i18n="hdr.index">Index</span></button>
   </div>
 </header>
 
 <!-- 05 menu -->
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="사이트 메뉴" aria-hidden="true">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="사이트 메뉴" aria-hidden="true" data-i18n-aria="menu.aria">
   <div class="menu__top">
-    <span class="kicker">Index — 2026</span>
-    <button class="menu__close" id="menuClose" type="button">Close ✕</button>
+    <span class="kicker" data-i18n="menu.kicker">Index — 2026</span>
+    <button class="menu__close" id="menuClose" type="button" data-i18n="menu.close">Close ✕</button>
   </div>
-  <nav class="menu__list" aria-label="주요 섹션">
+  <nav class="menu__list" aria-label="주요 섹션" data-i18n-aria="menu.nav">
     <button class="menu__item" type="button" data-view="label">
       <span class="menu__no">01</span>
-      <span class="menu__name">Label Seoul<span class="menu__ko">레이블 소개</span></span>
+      <span class="menu__name">Label Seoul<span class="menu__ko" data-i18n="menu.sub1">레이블 소개</span></span>
       <span class="menu__arrow" aria-hidden="true">↗</span>
     </button>
     <button class="menu__item" type="button" data-view="artist">
       <span class="menu__no">02</span>
-      <span class="menu__name">Artist<span class="menu__ko">황지언 hwangjieon</span></span>
+      <span class="menu__name">Artist<span class="menu__ko" data-i18n="menu.sub2">황지언 hwangjieon</span></span>
       <span class="menu__arrow" aria-hidden="true">↗</span>
     </button>
     <button class="menu__item" type="button" data-view="notice">
       <span class="menu__no">03</span>
-      <span class="menu__name">Notice<span class="menu__ko">공지</span></span>
+      <span class="menu__name">Notice<span class="menu__ko" data-i18n="menu.sub3">공지</span></span>
       <span class="menu__arrow" aria-hidden="true">↗</span>
     </button>
     <button class="menu__item" type="button" data-view="information">
       <span class="menu__no">04</span>
-      <span class="menu__name">Information<span class="menu__ko">문의 및 정보</span></span>
+      <span class="menu__name">Information<span class="menu__ko" data-i18n="menu.sub4">문의 및 정보</span></span>
       <span class="menu__arrow" aria-hidden="true">↗</span>
     </button>
   </nav>
   <div class="menu__foot">
     <span>labelseoul@naver.com</span>
-    <span>Music &amp; Audio Publishing</span>
+    <span data-i18n="menu.foot">Music &amp; Audio Publishing</span>
   </div>
 </div>
 
@@ -686,44 +767,44 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
 
   <!-- 06 hub -->
   <section class="view hub" id="view-hub" aria-labelledby="hubTitle">
-    <h1 class="sr-only" id="hubTitle">레이블서울 LABEL SEOUL — 아티스트 황지언</h1>
+    <h1 class="sr-only" id="hubTitle" data-i18n="hub.title">레이블서울 LABEL SEOUL — 아티스트 황지언</h1>
     <figure class="hub__canvas">
       <img src="bg.jpg" alt="LABEL SEOUL" width="1024" height="1024" decoding="async">
     </figure>
     <div class="hub__side">
       <div class="hub__intro">
-        <p class="kicker">Independent Music Label</p>
-        <p class="hub__kr"><b>레이블서울</b> · 음악 및 기타 오디오물 출판업</p>
+        <p class="kicker" data-i18n="hub.kicker">Independent Music Label</p>
+        <p class="hub__kr" data-i18n-html="hub.kr"><b>레이블서울</b> · 음악 및 기타 오디오물 출판업</p>
       </div>
-      <nav class="list" aria-label="레이블서울 섹션">
+      <nav class="list" aria-label="레이블서울 섹션" data-i18n-aria="hub.nav">
         <button class="list__row" type="button" data-view="label">
           <span class="list__no">01</span>
           <span class="list__name">Label Seoul</span>
-          <span class="list__note">About</span>
+          <span class="list__note" data-i18n="hub.note1">About</span>
           <span class="list__arrow" aria-hidden="true">↗</span>
         </button>
         <button class="list__row" type="button" data-view="artist">
           <span class="list__no">02</span>
           <span class="list__name">Artist</span>
-          <span class="list__note">황지언</span>
+          <span class="list__note" data-i18n="hub.note2">황지언</span>
           <span class="list__arrow" aria-hidden="true">↗</span>
         </button>
         <button class="list__row" type="button" data-view="notice">
           <span class="list__no">03</span>
           <span class="list__name">Notice</span>
-          <span class="list__note">공지</span>
+          <span class="list__note" data-i18n="hub.note3">공지</span>
           <span class="list__arrow" aria-hidden="true">↗</span>
         </button>
         <button class="list__row" type="button" data-view="information">
           <span class="list__no">04</span>
           <span class="list__name">Information</span>
-          <span class="list__note">문의</span>
+          <span class="list__note" data-i18n="hub.note4">문의</span>
           <span class="list__arrow" aria-hidden="true">↗</span>
         </button>
       </nav>
       <div class="hub__foot">
-        <span class="hub__drop">Latest Release — <em>memory</em>, 2026.09.05</span>
-        <span>06 Releases</span>
+        <span class="hub__drop" data-i18n-html="hub.drop">Latest Release — <em>memory</em>, 2026.09.05</span>
+        <span data-i18n="hub.releases">06 Releases</span>
       </div>
     </div>
   </section>
@@ -735,33 +816,33 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
         <span class="phead__no">01</span>
         <div>
           <h1 class="phead__title" id="labelTitle">Label Seoul</h1>
-          <p class="phead__sub">레이블 소개</p>
+          <p class="phead__sub" data-i18n="label.sub">레이블 소개</p>
         </div>
         <span class="stamp phead__stamp">Est. 2026</span>
       </div>
 
       <img class="label__mark" src="logo.png" alt="LABEL SEOUL 워드마크" width="1600" height="243" decoding="async">
-      <p class="label__markcap">Official Wordmark · Label Seoul</p>
+      <p class="label__markcap" data-i18n="label.cap">Official Wordmark · Label Seoul</p>
 
-      <p class="lead">음악 및 오디오물 출판·제작 크리에이티브 레이블. 아티스트 중심의 제작 환경을 바탕으로 음악 제작, 프로듀싱, 음원 유통과 콘텐츠 브랜딩을 유기적으로 연결합니다.</p>
+      <p class="lead" data-i18n="label.lead">음악 및 오디오물 출판·제작 크리에이티브 레이블. 아티스트 중심의 제작 환경을 바탕으로 음악 제작, 프로듀싱, 음원 유통과 콘텐츠 브랜딩을 유기적으로 연결합니다.</p>
 
       <div class="duo">
         <div class="duo__block">
-          <h2 class="duo__t">Vision</h2>
-          <p class="duo__text">아티스트와 크리에이터가 고유한 감각으로 자유롭게 활동할 수 있는 창작 생태계를 지향합니다.</p>
+          <h2 class="duo__t" data-i18n="label.vision">Vision</h2>
+          <p class="duo__text" data-i18n="label.visionText">아티스트와 크리에이터가 고유한 감각으로 자유롭게 활동할 수 있는 창작 생태계를 지향합니다.</p>
         </div>
         <div class="duo__block">
-          <h2 class="duo__t">Mission</h2>
-          <p class="duo__text">장르와 형식의 경계를 넘어, 아티스트의 음악과 이야기를 세상에 연결합니다.</p>
+          <h2 class="duo__t" data-i18n="label.mission">Mission</h2>
+          <p class="duo__text" data-i18n="label.missionText">장르와 형식의 경계를 넘어, 아티스트의 음악과 이야기를 세상에 연결합니다.</p>
         </div>
       </div>
 
       <dl class="facts">
-        <div class="facts__row"><dt class="facts__k">Name</dt><dd class="facts__v">레이블서울 · LABEL SEOUL</dd></div>
-        <div class="facts__row"><dt class="facts__k">Representative</dt><dd class="facts__v">황지언</dd></div>
-        <div class="facts__row"><dt class="facts__k">Founded</dt><dd class="facts__v">2026.01.17</dd></div>
-        <div class="facts__row"><dt class="facts__k">Distribution</dt><dd class="facts__v">KT지니뮤직 · 스톤뮤직</dd></div>
-        <div class="facts__row"><dt class="facts__k">Office</dt><dd class="facts__v">서울특별시 강남구 테헤란로70길 12, 4층 402호</dd></div>
+        <div class="facts__row"><dt class="facts__k" data-i18n="facts.name">Name</dt><dd class="facts__v" data-i18n="facts.nameV">레이블서울 · LABEL SEOUL</dd></div>
+        <div class="facts__row"><dt class="facts__k" data-i18n="facts.rep">Representative</dt><dd class="facts__v" data-i18n="facts.repV">황지언</dd></div>
+        <div class="facts__row"><dt class="facts__k" data-i18n="facts.founded">Founded</dt><dd class="facts__v" data-i18n="facts.foundedV">2026.01.17</dd></div>
+        <div class="facts__row"><dt class="facts__k" data-i18n="facts.dist">Distribution</dt><dd class="facts__v" data-i18n="facts.distV">KT지니뮤직 · 스톤뮤직</dd></div>
+        <div class="facts__row"><dt class="facts__k" data-i18n="facts.office">Office</dt><dd class="facts__v" data-i18n="facts.officeV">서울특별시 강남구 테헤란로70길 12, 4층 402호</dd></div>
       </dl>
     </div>
   </section>
@@ -773,9 +854,9 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
         <span class="phead__no">02</span>
         <div>
           <h1 class="phead__title" id="artistTitle">Artist</h1>
-          <p class="phead__sub">아티스트</p>
+          <p class="phead__sub" data-i18n="artist.sub">아티스트</p>
         </div>
-        <span class="stamp phead__stamp">Artist 01</span>
+        <span class="stamp phead__stamp" data-i18n="artist.stamp">Artist 01</span>
       </div>
 
       <div class="artist">
@@ -784,84 +865,84 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
           <figcaption class="artist__cap"><span>Label Seoul</span><span>2026</span></figcaption>
         </figure>
         <div class="artist__intro">
-          <p class="artist__eyebrow">Hip-Hop / Indie / Producer</p>
+          <p class="artist__eyebrow" data-i18n="artist.eyebrow">Hip-Hop / Indie / Producer</p>
           <h2 class="artist__name">Hwangjieon</h2>
-          <p class="artist__ko">황지언</p>
+          <p class="artist__ko" data-i18n="artist.koName">황지언</p>
           <div class="tags">
-            <span class="tag tag--solid">Hip-Hop</span>
-            <span class="tag">Indie</span>
-            <span class="tag">Producer</span>
-            <span class="tag">Melodic Rap</span>
+            <span class="tag tag--solid" data-i18n="artist.tag1">Hip-Hop</span>
+            <span class="tag" data-i18n="artist.tag2">Indie</span>
+            <span class="tag" data-i18n="artist.tag3">Producer</span>
+            <span class="tag" data-i18n="artist.tag4">Melodic Rap</span>
           </div>
-          <p class="artist__bio">2025년 5월 정규 1집 《사월애》로 데뷔한 작곡가 겸 음악 프로듀서. 감각적인 멜로디와 힙합·인디 사운드를 넘나드는 프로듀싱으로 자신만의 음악 세계를 확장해 나가고 있습니다.</p>
-          <p class="artist__roles">작곡 · 작사 · 편곡 · 프로듀싱</p>
+          <p class="artist__bio" data-i18n="artist.bio">2025년 5월 정규 1집 《사월애》로 데뷔한 작곡가 겸 음악 프로듀서. 감각적인 멜로디와 힙합·인디 사운드를 넘나드는 프로듀싱으로 자신만의 음악 세계를 확장해 나가고 있습니다.</p>
+          <p class="artist__roles" data-i18n="artist.roles">작곡 · 작사 · 편곡 · 프로듀싱</p>
         </div>
       </div>
 
       <div class="sec" id="listen">
-        <div class="sec__head"><h2 class="kicker">Official</h2><span class="sec__note">Listen</span></div>
+        <div class="sec__head"><h2 class="kicker" data-i18n="artist.official">Official</h2><span class="sec__note" data-i18n="artist.listen">Listen</span></div>
         <div class="rows">
           <a class="row" href="https://open.spotify.com/artist/4ZoKVw6q8gokbopFirBxZM" target="_blank" rel="noopener noreferrer">
-            <span class="row__name">Spotify<span class="row__note">Stream the full catalogue</span></span>
+            <span class="row__name">Spotify<span class="row__note" data-i18n="listen.stream">Stream the full catalogue</span></span>
             <span class="row__arrow" aria-hidden="true">↗</span>
           </a>
           <a class="row" href="https://music.apple.com/kr/artist/%ED%99%A9%EC%A7%80%EC%96%B8-hwangjieon/1816038322" target="_blank" rel="noopener noreferrer">
-            <span class="row__name">Apple Music<span class="row__note">Stream the full catalogue</span></span>
+            <span class="row__name">Apple Music<span class="row__note" data-i18n="listen.stream">Stream the full catalogue</span></span>
             <span class="row__arrow" aria-hidden="true">↗</span>
           </a>
           <a class="row" href="https://music.bugs.co.kr/artist/20235827" target="_blank" rel="noopener noreferrer">
-            <span class="row__name">Bugs<span class="row__note">Stream the full catalogue</span></span>
+            <span class="row__name">Bugs<span class="row__note" data-i18n="listen.stream">Stream the full catalogue</span></span>
             <span class="row__arrow" aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
 
       <div class="sec">
-        <div class="sec__head"><h2 class="kicker">Discography</h2><span class="sec__note">06 Releases</span></div>
+        <div class="sec__head"><h2 class="kicker" data-i18n="artist.disc">Discography</h2><span class="sec__note" data-i18n="hub.releases">06 Releases</span></div>
         <ol class="disc">
           <li class="disc__item">
             <a class="disc__row" href="https://open.spotify.com/album/1ePNdDe4XpgUqTQaMTC5kp" target="_blank" rel="noopener noreferrer">
               <span class="disc__no">01</span>
-              <span class="disc__main"><span class="disc__title">memory</span><span class="disc__meta">2026.09.05 · Single</span></span>
+              <span class="disc__main"><span class="disc__title" data-i18n="disc.title1">memory</span><span class="disc__meta" data-i18n="disc.meta1">2026.09.05 · Single</span></span>
               <span class="disc__go" aria-hidden="true">↗</span>
             </a>
           </li>
           <li class="disc__item">
             <a class="disc__row" href="https://open.spotify.com/album/00Wbxrd6tVv55O3egCYXdv" target="_blank" rel="noopener noreferrer">
               <span class="disc__no">02</span>
-              <span class="disc__main"><span class="disc__title">바다로 (feat. 123, 박현진, YUNG CHENS)</span><span class="disc__meta">2026.06.28 · Single</span></span>
+              <span class="disc__main"><span class="disc__title" data-i18n="disc.title2">바다로 (feat. 123, 박현진, YUNG CHENS)</span><span class="disc__meta" data-i18n="disc.meta2">2026.06.28 · Single</span></span>
               <span class="disc__go" aria-hidden="true">↗</span>
             </a>
           </li>
           <li class="disc__item">
             <a class="disc__row" href="https://open.spotify.com/album/2nhMHmSHLDCwmuaHbIFsZc" target="_blank" rel="noopener noreferrer">
               <span class="disc__no">03</span>
-              <span class="disc__main"><span class="disc__title">이별하는 방법 (feat. Dazzling jihye)</span><span class="disc__meta">2026.05.24 · Single</span></span>
+              <span class="disc__main"><span class="disc__title" data-i18n="disc.title3">이별하는 방법 (feat. Dazzling jihye)</span><span class="disc__meta" data-i18n="disc.meta3">2026.05.24 · Single</span></span>
               <span class="disc__go" aria-hidden="true">↗</span>
             </a>
           </li>
           <li class="disc__item">
             <a class="disc__row" href="https://open.spotify.com/artist/4ZoKVw6q8gokbopFirBxZM" target="_blank" rel="noopener noreferrer">
               <span class="disc__no">04</span>
-              <span class="disc__main"><span class="disc__title">Insomnia (feat. WESLEY OU)</span><span class="disc__meta">2026.03.01 · Single</span></span>
+              <span class="disc__main"><span class="disc__title" data-i18n="disc.title4">Insomnia (feat. WESLEY OU)</span><span class="disc__meta" data-i18n="disc.meta4">2026.03.01 · Single</span></span>
               <span class="disc__go" aria-hidden="true">↗</span>
             </a>
           </li>
           <li class="disc__item">
             <a class="disc__row" href="https://open.spotify.com/album/5BjZ0DniJ6jgt1j3IgfGQo" target="_blank" rel="noopener noreferrer">
               <span class="disc__no">05</span>
-              <span class="disc__main"><span class="disc__title">jealousy</span><span class="disc__meta">2026 · Single</span></span>
+              <span class="disc__main"><span class="disc__title" data-i18n="disc.title5">jealousy</span><span class="disc__meta" data-i18n="disc.meta5">2026 · Single</span></span>
               <span class="disc__go" aria-hidden="true">↗</span>
             </a>
           </li>
           <li class="disc__item">
             <a class="disc__row" href="https://open.spotify.com/album/7ljHnBrJjNSL7Q2wYWzL7y" target="_blank" rel="noopener noreferrer">
               <span class="disc__no">06</span>
-              <span class="disc__main"><span class="disc__title">사월애</span><span class="disc__meta">2025.05.20 · 정규 1집</span></span>
+              <span class="disc__main"><span class="disc__title" data-i18n="disc.title6">사월애</span><span class="disc__meta" data-i18n="disc.meta6">2025.05.20 · 정규 1집</span></span>
               <span class="disc__go" aria-hidden="true">↗</span>
             </a>
             <details class="disc__more">
-              <summary>수록곡 7</summary>
+              <summary data-i18n="disc.tracks">수록곡 7</summary>
               <ol class="tracks">
                 <li><span>01</span>사랑을 하고싶어, 너만</li>
                 <li><span>02</span>자석 관계</li>
@@ -885,7 +966,7 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
         <span class="phead__no">03</span>
         <div>
           <h1 class="phead__title" id="noticeTitle">Notice</h1>
-          <p class="phead__sub">공지</p>
+          <p class="phead__sub" data-i18n="notice.sub">공지</p>
         </div>
         <span class="stamp phead__stamp">N 03</span>
       </div>
@@ -893,15 +974,15 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
       <ol class="notices">
         <li class="notice">
           <span class="notice__top"><span class="notice__no">N°01</span><span class="notice__date">2026.09.05</span></span>
-          <span class="notice__title">황지언 싱글 〈memory〉 발매 안내</span>
+          <span class="notice__title" data-i18n="notice.t1">황지언 싱글 〈memory〉 발매 안내</span>
         </li>
         <li class="notice">
           <span class="notice__top"><span class="notice__no">N°02</span><span class="notice__date">2026.01.17</span></span>
-          <span class="notice__title">레이블서울 (LABEL SEOUL) 공식 출범</span>
+          <span class="notice__title" data-i18n="notice.t2">레이블서울 (LABEL SEOUL) 공식 출범</span>
         </li>
         <li class="notice">
           <span class="notice__top"><span class="notice__no">N°03</span><span class="notice__date">2025.05.20</span></span>
-          <span class="notice__title">황지언 정규 1집 《사월애》 발매</span>
+          <span class="notice__title" data-i18n="notice.t3">황지언 정규 1집 《사월애》 발매</span>
         </li>
       </ol>
     </div>
@@ -914,79 +995,101 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
         <span class="phead__no">04</span>
         <div>
           <h1 class="phead__title" id="infoTitle">Information</h1>
-          <p class="phead__sub">문의 및 정보</p>
+          <p class="phead__sub" data-i18n="info.sub">문의 및 정보</p>
         </div>
         <span class="stamp phead__stamp">Contact</span>
       </div>
 
       <div class="contact">
         <div class="contact__block">
-          <h2 class="contact__t">Contact</h2>
+          <h2 class="contact__t" data-i18n="info.contact">Contact</h2>
           <p class="contact__mail">labelseoul@naver.com</p>
-          <p class="contact__hint">길게 눌러 주소를 복사할 수 있습니다.</p>
+          <p class="contact__hint" data-i18n="info.hint">길게 눌러 주소를 복사할 수 있습니다.</p>
         </div>
         <div class="contact__block">
-          <h2 class="contact__t">Office</h2>
-          <p class="contact__text">서울특별시 강남구 테헤란로70길 12, 4층 402호<br>대치동, 에이치타워</p>
+          <h2 class="contact__t" data-i18n="info.office">Office</h2>
+          <p class="contact__text" data-i18n-html="info.officeV">서울특별시 강남구 테헤란로70길 12, 4층 402호<br>대치동, 에이치타워</p>
         </div>
       </div>
 
+      <div class="channels">
+        <div class="channels__head">
+          <h2 class="kicker" data-i18n="info.channels">Official Channels</h2>
+          <span class="sec__note" data-i18n="info.follow">Follow</span>
+        </div>
+        <a class="ch" href="https://p9ydmtpwp6-byte.github.io/label-seoul/" target="_blank" rel="noopener noreferrer">
+          <span class="ch__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" focusable="false"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.2h4V20"/></svg></span>
+          <span class="ch__name"><span data-i18n="social.home">Homepage</span><span class="ch__handle">p9ydmtpwp6-byte.github.io/label-seoul</span></span>
+          <span class="ch__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="ch" href="https://www.instagram.com/labelseoul" target="_blank" rel="noopener noreferrer">
+          <span class="ch__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.05" fill="currentColor" stroke="none"/></svg></span>
+          <span class="ch__name"><span data-i18n="social.instagram">Instagram</span><span class="ch__handle">@labelseoul</span></span>
+          <span class="ch__go" aria-hidden="true">↗</span>
+        </a>
+        <a class="ch" href="https://youtube.com/@labelseoul" target="_blank" rel="noopener noreferrer">
+          <span class="ch__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" focusable="false"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 8.8l5.2 3.2L10 15.2z"/></svg></span>
+          <span class="ch__name"><span data-i18n="social.youtube">YouTube</span><span class="ch__handle">@labelseoul</span></span>
+          <span class="ch__go" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
       <div class="formblock" id="formBlock">
-        <div class="sec__head"><h2 class="kicker">Contact Form</h2><span class="sec__note">문의하기</span></div>
+        <div class="sec__head"><h2 class="kicker" data-i18n="info.formKicker">Contact Form</h2><span class="sec__note" data-i18n="info.formNote">문의하기</span></div>
 
         <form class="form" id="contactForm" novalidate>
           <div class="form__grid">
             <div class="field">
-              <label class="field__label" for="f-name">이름</label>
-              <input class="field__input" id="f-name" name="name" type="text" autocomplete="name" placeholder="이름을 입력해 주세요">
+              <label class="field__label" for="f-name" data-i18n="form.name">이름</label>
+              <input class="field__input" id="f-name" name="name" type="text" autocomplete="name" placeholder="이름을 입력해 주세요" data-i18n-ph="ph.name">
             </div>
             <div class="field">
-              <label class="field__label" for="f-email">이메일</label>
-              <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com">
+              <label class="field__label" for="f-email" data-i18n="form.email">이메일</label>
+              <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" data-i18n-ph="ph.email">
             </div>
             <div class="field">
-              <label class="field__label" for="f-company">소속 / 회사명 <span class="field__opt">선택</span></label>
-              <input class="field__input" id="f-company" name="company" type="text" autocomplete="organization" placeholder="소속이 있다면 적어 주세요">
+              <label class="field__label" for="f-company" data-i18n-html="form.company">소속 / 회사명 <span class="field__opt">선택</span></label>
+              <input class="field__input" id="f-company" name="company" type="text" autocomplete="organization" placeholder="소속이 있다면 적어 주세요" data-i18n-ph="ph.company">
             </div>
             <div class="field">
-              <label class="field__label" for="f-type">문의 유형</label>
+              <label class="field__label" for="f-type" data-i18n="form.type">문의 유형</label>
               <select class="field__select" id="f-type" name="type">
-                <option value="" selected>선택해 주세요</option>
-                <option value="일반 문의">일반 문의</option>
-                <option value="비즈니스·제작 문의">비즈니스·제작 문의</option>
-                <option value="협업 제안">협업 제안</option>
-                <option value="데모 지원">데모 지원</option>
+                <option value="" selected data-i18n="opt.select">선택해 주세요</option>
+                <option value="general" data-i18n="opt.general">일반 문의</option>
+                <option value="business" data-i18n="opt.business">비즈니스·제작 문의</option>
+                <option value="collab" data-i18n="opt.collab">협업 제안</option>
+                <option value="demo" data-i18n="opt.demo">데모 지원</option>
               </select>
             </div>
           </div>
 
           <div class="field">
-            <label class="field__label" for="f-subject">제목</label>
-            <input class="field__input" id="f-subject" name="subject" type="text" placeholder="문의 제목">
+            <label class="field__label" for="f-subject" data-i18n="form.subject">제목</label>
+            <input class="field__input" id="f-subject" name="subject" type="text" placeholder="문의 제목" data-i18n-ph="ph.subject">
           </div>
 
           <div class="field">
-            <label class="field__label" for="f-message">내용</label>
-            <textarea class="field__textarea" id="f-message" name="message" rows="6" placeholder="문의 내용을 입력해 주세요"></textarea>
+            <label class="field__label" for="f-message" data-i18n="form.message">내용</label>
+            <textarea class="field__textarea" id="f-message" name="message" rows="6" placeholder="문의 내용을 입력해 주세요" data-i18n-ph="ph.message"></textarea>
           </div>
 
           <p class="form__err" id="formErr" role="alert"></p>
 
           <div class="form__foot">
-            <button class="btn" type="submit" id="submitBtn"><span>보내기</span><span aria-hidden="true">→</span></button>
-            <p class="form__note">보내기를 누르면 작성한 문의가 정리되어 나타납니다.<br>그 내용을 복사해 <span class="mail">labelseoul@naver.com</span> 으로 보내 주세요.</p>
+            <button class="btn" type="submit" id="submitBtn"><span data-i18n="form.send">보내기</span><span aria-hidden="true">→</span></button>
+            <p class="form__note" data-i18n-html="form.note">보내기를 누르면 작성한 문의가 정리되어 나타납니다.<br>그 내용을 복사해 <span class="mail">labelseoul@naver.com</span> 으로 보내 주세요.</p>
           </div>
         </form>
 
         <div class="done" id="contactOut" hidden>
           <div class="done__head">
             <span class="done__mark" aria-hidden="true">✓</span>
-            <p class="done__title">문의 내용이 정리되었습니다</p>
+            <p class="done__title" data-i18n="done.title">문의 내용이 정리되었습니다</p>
           </div>
-          <p class="done__text">아래 내용을 길게 눌러 전체 선택 · 복사한 뒤 <strong>labelseoul@naver.com</strong> 으로 보내 주세요. 확인 후 남겨 주신 이메일로 회신드립니다.</p>
+          <p class="done__text" data-i18n-html="done.text">아래 내용을 길게 눌러 전체 선택 · 복사한 뒤 <strong>labelseoul@naver.com</strong> 으로 보내 주세요. 확인 후 남겨 주신 이메일로 회신드립니다.</p>
           <pre class="done__mail" id="contactText" tabindex="0"></pre>
           <div class="done__actions">
-            <button class="btn btn--ghost" type="button" id="editBtn">다시 수정</button>
+            <button class="btn btn--ghost" type="button" id="editBtn" data-i18n="done.edit">다시 수정</button>
           </div>
         </div>
       </div>
@@ -999,7 +1102,12 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
   <div class="site-footer__in">
     <span>© 2026 Label Seoul</span>
     <span class="mail">labelseoul@naver.com</span>
-    <span>Seoul, KR</span>
+    <div class="foot__social">
+      <a class="foot__link" href="https://p9ydmtpwp6-byte.github.io/label-seoul/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.2h4V20"/></svg><span data-i18n="social.home">Homepage</span></a>
+      <a class="foot__link" href="https://www.instagram.com/labelseoul" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.05" fill="currentColor" stroke="none"/></svg><span data-i18n="social.instagram">Instagram</span></a>
+      <a class="foot__link" href="https://youtube.com/@labelseoul" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 8.8l5.2 3.2L10 15.2z"/></svg><span data-i18n="social.youtube">YouTube</span></a>
+    </div>
+    <span data-i18n="footer.loc">Seoul, KR</span>
   </div>
 </footer>
 
@@ -1021,12 +1129,448 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
      history API, no storage shortcuts, no system copy calls. */
 
   var VIEWS = ['hub', 'label', 'artist', 'notice', 'information'];
-  var TITLES = {
-    hub: 'LABEL SEOUL — 레이블서울',
-    label: 'LABEL SEOUL — 레이블 소개',
-    artist: 'ARTIST — 황지언 | LABEL SEOUL',
-    notice: 'NOTICE — 레이블서울',
-    information: 'INFORMATION — 레이블서울'
+  var TITLE_KEYS = {
+    hub: 'doc.hub',
+    label: 'doc.label',
+    artist: 'doc.artist',
+    notice: 'doc.notice',
+    information: 'doc.info'
+  };
+
+  /* ---------- dictionary · KR / EN / JP ---------- */
+
+  var I18N = {
+    ko: {
+      'doc.hub': 'LABEL SEOUL — 레이블서울',
+      'doc.label': 'LABEL SEOUL — 레이블 소개',
+      'doc.artist': 'ARTIST — 황지언 | LABEL SEOUL',
+      'doc.notice': 'NOTICE — 레이블서울',
+      'doc.info': 'INFORMATION — 레이블서울',
+
+      'splash.loc': '서울, 대한민국',
+      'splash.loading': '레이블서울 경험 불러오는 중',
+      'splash.enter': '입장하려면 탭하세요 →',
+      'splash.sub': '인디펜던트 뮤직 레이블 · 음악 및 오디오물 출판',
+      'splash.aria': '레이블서울 시작 화면',
+      'splash.bar': '사이트 불러오는 중',
+
+      'hdr.index': '인덱스',
+      'hdr.menuAria': '메뉴 열기',
+      'hdr.langAria': '언어',
+
+      'menu.kicker': '인덱스 — 2026',
+      'menu.close': '닫기 ✕',
+      'menu.aria': '사이트 메뉴',
+      'menu.nav': '주요 섹션',
+      'menu.sub1': '레이블 소개',
+      'menu.sub2': '황지언 hwangjieon',
+      'menu.sub3': '공지',
+      'menu.sub4': '문의 및 정보',
+      'menu.foot': '음악 및 오디오물 출판',
+
+      'hub.title': '레이블서울 LABEL SEOUL — 아티스트 황지언',
+      'hub.kicker': '인디펜던트 뮤직 레이블',
+      'hub.kr': '<b>레이블서울</b> · 음악 및 기타 오디오물 출판업',
+      'hub.nav': '레이블서울 섹션',
+      'hub.note1': '소개',
+      'hub.note2': '황지언',
+      'hub.note3': '공지',
+      'hub.note4': '문의',
+      'hub.drop': '최신 발매 — <em>memory</em>, 2026.09.05',
+      'hub.releases': '06 릴리스',
+
+      'label.sub': '레이블 소개',
+      'label.cap': '공식 워드마크 · 레이블서울',
+      'label.lead': '음악 및 오디오물 출판·제작 크리에이티브 레이블. 아티스트 중심의 제작 환경을 바탕으로 음악 제작, 프로듀싱, 음원 유통과 콘텐츠 브랜딩을 유기적으로 연결합니다.',
+      'label.vision': '비전',
+      'label.visionText': '아티스트와 크리에이터가 고유한 감각으로 자유롭게 활동할 수 있는 창작 생태계를 지향합니다.',
+      'label.mission': '미션',
+      'label.missionText': '장르와 형식의 경계를 넘어, 아티스트의 음악과 이야기를 세상에 연결합니다.',
+
+      'facts.name': '이름',
+      'facts.rep': '대표',
+      'facts.founded': '설립',
+      'facts.dist': '유통',
+      'facts.office': '사무실',
+      'facts.nameV': '레이블서울 · LABEL SEOUL',
+      'facts.repV': '황지언',
+      'facts.foundedV': '2026.01.17',
+      'facts.distV': 'KT지니뮤직 · 스톤뮤직',
+      'facts.officeV': '서울특별시 강남구 테헤란로70길 12, 4층 402호',
+
+      'artist.sub': '아티스트',
+      'artist.stamp': '아티스트 01',
+      'artist.eyebrow': '힙합 / 인디 / 프로듀서',
+      'artist.koName': '황지언',
+      'artist.tag1': '힙합',
+      'artist.tag2': '인디',
+      'artist.tag3': '프로듀서',
+      'artist.tag4': '멜로딕 랩',
+      'artist.bio': '2025년 5월 정규 1집 《사월애》로 데뷔한 작곡가 겸 음악 프로듀서. 감각적인 멜로디와 힙합·인디 사운드를 넘나드는 프로듀싱으로 자신만의 음악 세계를 확장해 나가고 있습니다.',
+      'artist.roles': '작곡 · 작사 · 편곡 · 프로듀싱',
+      'artist.official': '공식',
+      'artist.listen': '듣기',
+      'listen.stream': '전체 음원 듣기',
+      'artist.disc': '디스코그래피',
+
+      'disc.single': '싱글',
+      'disc.album': '정규 1집',
+      'disc.tracks': '수록곡 7',
+      'disc.title1': 'memory',
+      'disc.title2': '바다로 (feat. 123, 박현진, YUNG CHENS)',
+      'disc.title3': '이별하는 방법 (feat. Dazzling jihye)',
+      'disc.title4': 'Insomnia (feat. WESLEY OU)',
+      'disc.title5': 'jealousy',
+      'disc.title6': '사월애',
+      'disc.meta1': '2026.09.05 · 싱글',
+      'disc.meta2': '2026.06.28 · 싱글',
+      'disc.meta3': '2026.05.24 · 싱글',
+      'disc.meta4': '2026.03.01 · 싱글',
+      'disc.meta5': '2026 · 싱글',
+      'disc.meta6': '2025.05.20 · 정규 1집',
+
+      'notice.sub': '공지',
+      'notice.t1': '황지언 싱글 〈memory〉 발매 안내',
+      'notice.t2': '레이블서울 (LABEL SEOUL) 공식 출범',
+      'notice.t3': '황지언 정규 1집 《사월애》 발매',
+
+      'info.sub': '문의 및 정보',
+      'info.contact': '문의',
+      'info.hint': '길게 눌러 주소를 복사할 수 있습니다.',
+      'info.office': '사무실',
+      'info.officeV': '서울특별시 강남구 테헤란로70길 12, 4층 402호<br>대치동, 에이치타워',
+      'info.formKicker': '문의 양식',
+      'info.formNote': '문의하기',
+      'info.channels': '공식 채널',
+      'info.follow': '팔로우',
+      'social.home': '홈페이지',
+      'social.instagram': '인스타그램',
+      'social.youtube': '유튜브',
+
+      'form.name': '이름',
+      'form.email': '이메일',
+      'form.company': '소속 / 회사명 <span class="field__opt">선택</span>',
+      'form.type': '문의 유형',
+      'form.subject': '제목',
+      'form.message': '내용',
+      'ph.name': '이름을 입력해 주세요',
+      'ph.email': 'name@example.com',
+      'ph.company': '소속이 있다면 적어 주세요',
+      'ph.subject': '문의 제목',
+      'ph.message': '문의 내용을 입력해 주세요',
+      'opt.select': '선택해 주세요',
+      'opt.general': '일반 문의',
+      'opt.business': '비즈니스·제작 문의',
+      'opt.collab': '협업 제안',
+      'opt.demo': '데모 지원',
+      'form.send': '보내기',
+      'form.note': '보내기를 누르면 작성한 문의가 정리되어 나타납니다.<br>그 내용을 복사해 <span class="mail">labelseoul@naver.com</span> 으로 보내 주세요.',
+      'done.title': '문의 내용이 정리되었습니다',
+      'done.text': '아래 내용을 길게 눌러 전체 선택 · 복사한 뒤 <strong>labelseoul@naver.com</strong> 으로 보내 주세요. 확인 후 남겨 주신 이메일로 회신드립니다.',
+      'done.edit': '다시 수정',
+      'err.name': '이름을 입력해 주세요.',
+      'err.email': '올바른 이메일 주소를 입력해 주세요.',
+      'err.type': '문의 유형을 선택해 주세요.',
+      'err.subject': '문의 제목을 입력해 주세요.',
+      'err.message': '문의 내용을 입력해 주세요.',
+      'out.name': '이름',
+      'out.email': '이메일',
+      'out.company': '소속/회사명',
+      'out.type': '문의 유형',
+      'out.subject': '제목',
+      'out.body': '내용',
+      'out.footer': '— LABEL SEOUL 웹사이트 문의 양식',
+
+      'footer.loc': '서울, 대한민국'
+    },
+
+    en: {
+      'doc.hub': 'LABEL SEOUL — Independent Music Label',
+      'doc.label': 'LABEL SEOUL — About the label',
+      'doc.artist': 'ARTIST — Hwang Ji-eon | LABEL SEOUL',
+      'doc.notice': 'NOTICE — LABEL SEOUL',
+      'doc.info': 'INFORMATION — LABEL SEOUL',
+
+      'splash.loc': 'Seoul, KR',
+      'splash.loading': 'Loading Label Seoul Experience',
+      'splash.enter': 'Tap to Enter →',
+      'splash.sub': 'Independent Music Label · Music & Audio Publishing',
+      'splash.aria': 'Label Seoul splash screen',
+      'splash.bar': 'Loading site',
+
+      'hdr.index': 'Index',
+      'hdr.menuAria': 'Open menu',
+      'hdr.langAria': 'Language',
+
+      'menu.kicker': 'Index — 2026',
+      'menu.close': 'Close ✕',
+      'menu.aria': 'Site menu',
+      'menu.nav': 'Main sections',
+      'menu.sub1': 'About the label',
+      'menu.sub2': 'Hwang Ji-eon · hwangjieon',
+      'menu.sub3': 'News & notices',
+      'menu.sub4': 'Contact & information',
+      'menu.foot': 'Music & Audio Publishing',
+
+      'hub.title': 'Label Seoul — independent music label and artist Hwang Ji-eon',
+      'hub.kicker': 'Independent Music Label',
+      'hub.kr': '<b>LABEL SEOUL</b> · Music and audio publishing',
+      'hub.nav': 'Label Seoul sections',
+      'hub.note1': 'About',
+      'hub.note2': 'Hwang Ji-eon',
+      'hub.note3': 'News',
+      'hub.note4': 'Contact',
+      'hub.drop': 'Latest Release — <em>memory</em>, 2026.09.05',
+      'hub.releases': '06 Releases',
+
+      'label.sub': 'About the label',
+      'label.cap': 'Official Wordmark · Label Seoul',
+      'label.lead': 'An independent creative label for music and audio publishing. Built on an artist-first production environment, it connects music production, producing, distribution and content branding into one practice.',
+      'label.vision': 'Vision',
+      'label.visionText': 'A creative ecosystem where artists and creators work freely, in their own distinct sensibility.',
+      'label.mission': 'Mission',
+      'label.missionText': 'Connecting the music and stories of artists to the world, beyond the borders of genre and format.',
+
+      'facts.name': 'Name',
+      'facts.rep': 'Representative',
+      'facts.founded': 'Founded',
+      'facts.dist': 'Distribution',
+      'facts.office': 'Office',
+      'facts.nameV': 'LABEL SEOUL',
+      'facts.repV': 'Hwang Ji-eon',
+      'facts.foundedV': '2026.01.17',
+      'facts.distV': 'KT Genie Music · Stone Music',
+      'facts.officeV': '12, Teheran-ro 70-gil, Gangnam-gu, Seoul · 4F, Suite 402',
+
+      'artist.sub': 'Artist',
+      'artist.stamp': 'Artist 01',
+      'artist.eyebrow': 'Hip-Hop / Indie / Producer',
+      'artist.koName': 'Hwang Ji-eon',
+      'artist.tag1': 'Hip-Hop',
+      'artist.tag2': 'Indie',
+      'artist.tag3': 'Producer',
+      'artist.tag4': 'Melodic Rap',
+      'artist.bio': 'A composer and music producer who debuted in May 2025 with the first full-length album 《사월애》. His production moves between melodic sensibility and hip-hop and indie sounds, steadily widening his own musical world.',
+      'artist.roles': 'Composition · Lyrics · Arrangement · Production',
+      'artist.official': 'Official',
+      'artist.listen': 'Listen',
+      'listen.stream': 'Stream the full catalogue',
+      'artist.disc': 'Discography',
+
+      'disc.single': 'Single',
+      'disc.album': 'Regular 1st Album',
+      'disc.tracks': '7 Tracks',
+      'disc.title1': 'memory',
+      'disc.title2': '바다로 — To the Sea (feat. 123, Park Hyun-jin, YUNG CHENS)',
+      'disc.title3': '이별하는 방법 — How to Break Up (feat. Dazzling jihye)',
+      'disc.title4': 'Insomnia (feat. WESLEY OU)',
+      'disc.title5': 'jealousy',
+      'disc.title6': '사월애 — April Love',
+      'disc.meta1': '2026.09.05 · Single',
+      'disc.meta2': '2026.06.28 · Single',
+      'disc.meta3': '2026.05.24 · Single',
+      'disc.meta4': '2026.03.01 · Single',
+      'disc.meta5': '2026 · Single',
+      'disc.meta6': '2025.05.20 · Regular 1st Album',
+
+      'notice.sub': 'News',
+      'notice.t1': 'Hwang Ji-eon releases the single 〈memory〉',
+      'notice.t2': 'LABEL SEOUL officially launches',
+      'notice.t3': 'Hwang Ji-eon releases the first full-length album 《사월애》',
+
+      'info.sub': 'Contact & information',
+      'info.contact': 'Contact',
+      'info.hint': 'Press and hold the address to copy it.',
+      'info.office': 'Office',
+      'info.officeV': '12, Teheran-ro 70-gil, Gangnam-gu, Seoul · 4F, Suite 402<br>Daechi-dong, H Tower',
+      'info.formKicker': 'Contact Form',
+      'info.formNote': 'Send a message',
+      'info.channels': 'Official Channels',
+      'info.follow': 'Follow',
+      'social.home': 'Homepage',
+      'social.instagram': 'Instagram',
+      'social.youtube': 'YouTube',
+
+      'form.name': 'Name',
+      'form.email': 'Email',
+      'form.company': 'Company <span class="field__opt">Optional</span>',
+      'form.type': 'Inquiry Type',
+      'form.subject': 'Subject',
+      'form.message': 'Message',
+      'ph.name': 'Please enter your name',
+      'ph.email': 'name@example.com',
+      'ph.company': 'Your company, if any',
+      'ph.subject': 'Inquiry subject',
+      'ph.message': 'Please enter your message',
+      'opt.select': 'Please select',
+      'opt.general': 'General inquiry',
+      'opt.business': 'Business & production',
+      'opt.collab': 'Collaboration proposal',
+      'opt.demo': 'Demo submission',
+      'form.send': 'Send',
+      'form.note': 'Press Send and your inquiry is formatted below.<br>Copy it and send it to <span class="mail">labelseoul@naver.com</span>.',
+      'done.title': 'Your inquiry is ready',
+      'done.text': 'Press and hold the text below to select and copy all of it, then send it to <strong>labelseoul@naver.com</strong>. We will reply to the email address you left.',
+      'done.edit': 'Edit again',
+      'err.name': 'Please enter your name.',
+      'err.email': 'Please enter a valid email address.',
+      'err.type': 'Please choose an inquiry type.',
+      'err.subject': 'Please enter a subject.',
+      'err.message': 'Please enter your message.',
+      'out.name': 'Name',
+      'out.email': 'Email',
+      'out.company': 'Company',
+      'out.type': 'Inquiry type',
+      'out.subject': 'Subject',
+      'out.body': 'Message',
+      'out.footer': '— Sent from the LABEL SEOUL website contact form',
+
+      'footer.loc': 'Seoul, KR'
+    },
+
+    ja: {
+      'doc.hub': 'LABEL SEOUL — レーベルソウル',
+      'doc.label': 'LABEL SEOUL — レーベル紹介',
+      'doc.artist': 'ARTIST — ファン・ジオン | LABEL SEOUL',
+      'doc.notice': 'NOTICE — レーベルソウル',
+      'doc.info': 'INFORMATION — レーベルソウル',
+
+      'splash.loc': 'ソウル、韓国',
+      'splash.loading': 'レーベルソウルを読み込み中',
+      'splash.enter': 'タップして入場 →',
+      'splash.sub': 'インディペンデント・ミュージック・レーベル · 音楽・オーディオ出版',
+      'splash.aria': 'レーベルソウル オープニング',
+      'splash.bar': 'サイトを読み込み中',
+
+      'hdr.index': 'インデックス',
+      'hdr.menuAria': 'メニューを開く',
+      'hdr.langAria': '言語',
+
+      'menu.kicker': 'インデックス — 2026',
+      'menu.close': '閉じる ✕',
+      'menu.aria': 'サイトメニュー',
+      'menu.nav': 'メインセクション',
+      'menu.sub1': 'レーベル紹介',
+      'menu.sub2': 'ファン・ジオン hwangjieon',
+      'menu.sub3': 'お知らせ',
+      'menu.sub4': 'お問い合わせ・情報',
+      'menu.foot': '音楽・オーディオ出版',
+
+      'hub.title': 'レーベルソウル LABEL SEOUL — アーティスト ファン・ジオン',
+      'hub.kicker': 'インディペンデント・ミュージック・レーベル',
+      'hub.kr': '<b>レーベルソウル</b> · 音楽・その他オーディオ物出版業',
+      'hub.nav': 'レーベルソウルのセクション',
+      'hub.note1': 'レーベル紹介',
+      'hub.note2': 'ファン・ジオン',
+      'hub.note3': 'お知らせ',
+      'hub.note4': 'お問い合わせ',
+      'hub.drop': '最新リリース — <em>memory</em>、2026.09.05',
+      'hub.releases': '06 リリース',
+
+      'label.sub': 'レーベル紹介',
+      'label.cap': 'オフィシャル・ワードマーク · レーベルソウル',
+      'label.lead': '音楽・オーディオ物の出版・制作を行うクリエイティブ・レーベル。アーティスト主体の制作環境を軸に、音楽制作、プロデュース、音源流通、コンテンツブランディングを有機的につなぎます。',
+      'label.vision': 'ビジョン',
+      'label.visionText': 'アーティストとクリエイターが、それぞれの感性のまま自由に活動できる創作エコシステムを目指します。',
+      'label.mission': 'ミッション',
+      'label.missionText': 'ジャンルや形式の境界を越えて、アーティストの音楽と物語を世界へつなぎます。',
+
+      'facts.name': '名称',
+      'facts.rep': '代表',
+      'facts.founded': '設立',
+      'facts.dist': '流通',
+      'facts.office': '所在地',
+      'facts.nameV': 'レーベルソウル · LABEL SEOUL',
+      'facts.repV': 'ファン・ジオン',
+      'facts.foundedV': '2026.01.17',
+      'facts.distV': 'KTジニーミュージック · ストーンミュージック',
+      'facts.officeV': 'ソウル特別市 江南区 テヘラン路70キル 12, 4階 402号',
+
+      'artist.sub': 'アーティスト',
+      'artist.stamp': 'アーティスト 01',
+      'artist.eyebrow': 'ヒップホップ / インディー / プロデューサー',
+      'artist.koName': 'ファン・ジオン',
+      'artist.tag1': 'ヒップホップ',
+      'artist.tag2': 'インディー',
+      'artist.tag3': 'プロデューサー',
+      'artist.tag4': 'メロディック・ラップ',
+      'artist.bio': '2025年5月、ファースト・フルアルバム『사월애』でデビューした作曲家兼音楽プロデューサー。繊細なメロディとヒップホップ・インディーのサウンドを行き来するプロデュースで、独自の音楽世界を広げています。',
+      'artist.roles': '作曲・作詞・編曲・プロデュース',
+      'artist.official': 'オフィシャル',
+      'artist.listen': '聴く',
+      'listen.stream': '全曲をストリーミング',
+      'artist.disc': 'ディスコグラフィー',
+
+      'disc.single': 'シングル',
+      'disc.album': '正規1集',
+      'disc.tracks': '収録曲 7',
+      'disc.title1': 'memory',
+      'disc.title2': '바다로 — 海へ (feat. 123, パク・ヒョンジン, YUNG CHENS)',
+      'disc.title3': '이별하는 방법 — 別れ方 (feat. Dazzling jihye)',
+      'disc.title4': 'Insomnia (feat. WESLEY OU)',
+      'disc.title5': 'jealousy',
+      'disc.title6': '사월애 — 四月の愛',
+      'disc.meta1': '2026.09.05 · シングル',
+      'disc.meta2': '2026.06.28 · シングル',
+      'disc.meta3': '2026.05.24 · シングル',
+      'disc.meta4': '2026.03.01 · シングル',
+      'disc.meta5': '2026 · シングル',
+      'disc.meta6': '2025.05.20 · 正規1集',
+
+      'notice.sub': 'お知らせ',
+      'notice.t1': 'ファン・ジオン、シングル〈memory〉リリースのお知らせ',
+      'notice.t2': 'レーベルソウル（LABEL SEOUL）公式発足',
+      'notice.t3': 'ファン・ジオン、正規1集《사월애》リリース',
+
+      'info.sub': 'お問い合わせ・情報',
+      'info.contact': 'お問い合わせ',
+      'info.hint': '長押しでアドレスをコピーできます。',
+      'info.office': '所在地',
+      'info.officeV': 'ソウル特別市 江南区 テヘラン路70キル 12, 4階 402号<br>テチドン、エイチタワー',
+      'info.formKicker': 'お問い合わせフォーム',
+      'info.formNote': 'メッセージを送る',
+      'info.channels': '公式チャンネル',
+      'info.follow': 'フォロー',
+      'social.home': 'ホームページ',
+      'social.instagram': 'Instagram',
+      'social.youtube': 'YouTube',
+
+      'form.name': 'お名前',
+      'form.email': 'メールアドレス',
+      'form.company': '所属・会社名 <span class="field__opt">任意</span>',
+      'form.type': 'お問い合わせ種別',
+      'form.subject': '件名',
+      'form.message': '内容',
+      'ph.name': 'お名前を入力してください',
+      'ph.email': 'name@example.com',
+      'ph.company': '所属があればご記入ください',
+      'ph.subject': 'お問い合わせの件名',
+      'ph.message': 'お問い合わせ内容をご記入ください',
+      'opt.select': '選択してください',
+      'opt.general': '一般的なお問い合わせ',
+      'opt.business': 'ビジネス・制作のお問い合わせ',
+      'opt.collab': 'コラボレーションのご提案',
+      'opt.demo': 'デモの応募',
+      'form.send': '送信',
+      'form.note': '送信を押すと、お問い合わせ内容が下にまとまります。<br>その内容をコピーして <span class="mail">labelseoul@naver.com</span> までお送りください。',
+      'done.title': 'お問い合わせ内容をまとめました',
+      'done.text': '下の内容を長押しして全選択・コピーし、<strong>labelseoul@naver.com</strong> までお送りください。確認後、ご記入いただいたメールアドレスに返信いたします。',
+      'done.edit': '修正する',
+      'err.name': 'お名前を入力してください。',
+      'err.email': '正しいメールアドレスを入力してください。',
+      'err.type': 'お問い合わせ種別を選択してください。',
+      'err.subject': '件名を入力してください。',
+      'err.message': 'お問い合わせ内容を入力してください。',
+      'out.name': 'お名前',
+      'out.email': 'メールアドレス',
+      'out.company': '所属・会社名',
+      'out.type': 'お問い合わせ種別',
+      'out.subject': '件名',
+      'out.body': '内容',
+      'out.footer': '— LABEL SEOUL ウェブサイト お問い合わせフォーム',
+
+      'footer.loc': 'ソウル、韓国'
+    }
   };
 
   var body = document.body;
@@ -1037,6 +1581,71 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
   var menu = document.getElementById('menu');
   var menuBtn = document.getElementById('menuBtn');
   var menuClose = document.getElementById('menuClose');
+
+  /* ---------- language ---------- */
+
+  var LANGS = ['ko', 'en', 'ja'];
+  var LANG_STORE_KEY = 'labelseoul.lang';
+  var lang = 'ko';
+  var langBtns = document.querySelectorAll('.lang-btn');
+  var b;
+
+  function storedLang() {
+    var v = null;
+    try { v = window.localStorage.getItem(LANG_STORE_KEY); } catch (err) { v = null; }
+    return LANGS.indexOf(v) > -1 ? v : 'ko';
+  }
+
+  function saveLang(v) {
+    try { window.localStorage.setItem(LANG_STORE_KEY, v); } catch (err) { /* storage off */ }
+  }
+
+  function t(key) {
+    var pack = I18N[lang] || I18N.ko;
+    if (pack && Object.prototype.hasOwnProperty.call(pack, key)) return pack[key];
+    if (I18N.ko && Object.prototype.hasOwnProperty.call(I18N.ko, key)) return I18N.ko[key];
+    return '';
+  }
+
+  function applyLang(next) {
+    var a, nodes, on;
+    if (LANGS.indexOf(next) === -1) next = 'ko';
+    lang = next;
+    document.documentElement.setAttribute('lang', lang);
+
+    nodes = document.querySelectorAll('[data-i18n]');
+    for (a = 0; a < nodes.length; a++) {
+      nodes[a].textContent = t(nodes[a].getAttribute('data-i18n'));
+    }
+    nodes = document.querySelectorAll('[data-i18n-html]');
+    for (a = 0; a < nodes.length; a++) {
+      nodes[a].innerHTML = t(nodes[a].getAttribute('data-i18n-html'));
+    }
+    nodes = document.querySelectorAll('[data-i18n-ph]');
+    for (a = 0; a < nodes.length; a++) {
+      nodes[a].setAttribute('placeholder', t(nodes[a].getAttribute('data-i18n-ph')));
+    }
+    nodes = document.querySelectorAll('[data-i18n-aria]');
+    for (a = 0; a < nodes.length; a++) {
+      nodes[a].setAttribute('aria-label', t(nodes[a].getAttribute('data-i18n-aria')));
+    }
+
+    for (a = 0; a < langBtns.length; a++) {
+      on = langBtns[a].getAttribute('data-lang') === lang;
+      if (on) langBtns[a].classList.add('is-active');
+      else langBtns[a].classList.remove('is-active');
+      langBtns[a].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    document.title = t(TITLE_KEYS[current] || TITLE_KEYS.hub);
+    saveLang(lang);
+  }
+
+  for (b = 0; b < langBtns.length; b++) {
+    langBtns[b].addEventListener('click', function () {
+      applyLang(this.getAttribute('data-lang'));
+    });
+  }
 
   var views = {};
   var i;
@@ -1061,7 +1670,7 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
     }
     current = name;
     body.setAttribute('data-page', name);
-    document.title = TITLES[name] || TITLES.hub;
+    document.title = t(TITLE_KEYS[name] || TITLE_KEYS.hub);
 
     var marks = document.querySelectorAll('[data-view]');
     for (n = 0; n < marks.length; n++) {
@@ -1228,18 +1837,18 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
 
   function buildText(d) {
     var lines = [];
-    lines.push('[LABEL SEOUL] ' + d.type + ' — ' + d.subject);
+    lines.push('[LABEL SEOUL] ' + d.typeLabel + ' — ' + d.subject);
     lines.push('');
-    lines.push('이름: ' + d.name);
-    lines.push('이메일: ' + d.email);
-    if (d.company) lines.push('소속/회사명: ' + d.company);
-    lines.push('문의 유형: ' + d.type);
-    lines.push('제목: ' + d.subject);
+    lines.push(t('out.name') + ': ' + d.name);
+    lines.push(t('out.email') + ': ' + d.email);
+    if (d.company) lines.push(t('out.company') + ': ' + d.company);
+    lines.push(t('out.type') + ': ' + d.typeLabel);
+    lines.push(t('out.subject') + ': ' + d.subject);
     lines.push('');
-    lines.push('내용:');
+    lines.push(t('out.body') + ':');
     lines.push(d.message);
     lines.push('');
-    lines.push('— LABEL SEOUL 웹사이트 문의 양식');
+    lines.push(t('out.footer'));
     return lines.join('\n');
   }
 
@@ -1248,22 +1857,29 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
       e.preventDefault();
       hideErr();
 
+      var typeField = form.elements['type'];
+      var typeLabel = '';
+      if (typeField && typeField.options && typeField.selectedIndex > -1) {
+        typeLabel = typeField.options[typeField.selectedIndex].textContent;
+      }
+
       var d = {
         name: val('name'),
         email: val('email'),
         company: val('company'),
-        type: val('type'),
+        type: typeField ? String(typeField.value || '') : '',
+        typeLabel: typeLabel,
         subject: val('subject'),
         message: val('message')
       };
 
-      if (!d.name) { showErr('이름을 입력해 주세요.'); focusField('f-name'); return; }
+      if (!d.name) { showErr(t('err.name')); focusField('f-name'); return; }
       if (!d.email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) {
-        showErr('올바른 이메일 주소를 입력해 주세요.'); focusField('f-email'); return;
+        showErr(t('err.email')); focusField('f-email'); return;
       }
-      if (!d.type) { showErr('문의 유형을 선택해 주세요.'); focusField('f-type'); return; }
-      if (!d.subject) { showErr('문의 제목을 입력해 주세요.'); focusField('f-subject'); return; }
-      if (!d.message) { showErr('문의 내용을 입력해 주세요.'); focusField('f-message'); return; }
+      if (!d.type) { showErr(t('err.type')); focusField('f-type'); return; }
+      if (!d.subject) { showErr(t('err.subject')); focusField('f-subject'); return; }
+      if (!d.message) { showErr(t('err.message')); focusField('f-message'); return; }
 
       if (contactText) contactText.textContent = buildText(d);
       form.setAttribute('hidden', '');
@@ -1286,6 +1902,7 @@ a.row:hover .row__note,a.row:hover .row__arrow,a.row:active .row__note,a.row:act
   }
 
   /* ---------- start on hub ---------- */
+  applyLang(storedLang());
   paint('hub');
 })();
 </script>
