@@ -3,10 +3,11 @@
 `index.html`(페이지·스타일·스크립트 전부 포함)과 이미지 세 장 — 배경 `bg.jpg`, 아티스트 사진 `artist.jpg`, 공식 워드마크 `logo.png` — 으로 된 정적 웹사이트입니다. 외부 폰트·스크립트·이미지를 불러오지 않아서 인터넷 없이도, 어떤 무료 호스팅에서도 그대로 열립니다.
 
 - **테마**: 올화이트(#FFFFFF) + 검정(#000000) 활자 · 1px 헤어라인 · 모서리 둥글기 0px 의 에디토리얼 스타일
-- **구성**: 스플래시(흰 캔버스 + `bg.jpg` + 1px 로딩 바) → 허브(배경 `bg.jpg`) → `LABEL SEOUL` · `ARTIST` · `NOTICE` · `INFORMATION`
+- **구성**: 스플래시(흰 캔버스 + `bg.jpg` + 1px 로딩 바) → 허브(배경 `bg.jpg`) → `LABEL SEOUL` · `ARTIST` · `NOTICE` · `INFORMATION` · `SHOP`
 - **언어**: 헤더 오른쪽 **KR / EN / JP** 버튼으로 한국어 · 영어 · 일본어를 바꿉니다. 화면의 모든 문구(메뉴·스플래시·소개·아티스트·발매·공지·문의 양식·푸터)가 한 번에 바뀌고, 고른 언어는 브라우저(`localStorage`)에 기억되며 주소는 바뀌지 않습니다. 처음 열면 한국어입니다.
 - **이동 방식**: 주소(`#해시`)를 바꾸지 않고 화면만 바꾸는 방식이라, 앱 안의 미니앱 화면에서도 모든 버튼이 그대로 눌립니다.
 - **외부 링크 없음**: 화면에서 나가는 외부 채널·SNS 버튼은 두지 않았습니다. 문의는 `labelseoul@naver.com` 한 곳으로 받습니다. 외부 폰트·스크립트·이미지도 불러오지 않습니다.
+- **쇼핑 링크**: `SHOP` 화면에서 네이버 스마트스토어(`https://smartstore.naver.com/labelseoul`, 전자책·디지털 콘텐츠)와 마플샵(`https://marpple.shop/kr/labelseoul`, 의류·굿즈) 두 곳으로 새 탭(`target="_blank" rel="noopener noreferrer"`) 연결합니다.
 - **모바일**: 아이폰 홈 인디케이터·안전 영역(`env(safe-area-inset-bottom)`)까지 여백 처리
 - **문의 폼**: 보내기를 누르면 작성한 내용이 한 통의 문의문으로 정리되어 화면에 나타납니다. 그 내용을 길게 눌러 복사해 `labelseoul@naver.com` 으로 보내면 됩니다. (메일 앱을 자동으로 여는 방식이 아니라, 앱 안에서도 막히지 않습니다.)
 
@@ -118,6 +119,7 @@
 | 공지 | `class="notices"` 안의 `notice` |
 | 이메일·주소 | `labelseoul@naver.com`, `테헤란로70길` |
 | 메뉴 이름 | 허브의 `list__name`, 메뉴의 `menu__name` |
+| 쇼핑 링크 | `id="view-shop"` 안의 `.rows` 링크 두 곳 (`smartstore.naver.com/labelseoul`, `marpple.shop/kr/labelseoul`) |
 | 번역 문구 (KR/EN/JP) | 스크립트의 `var I18N = { ko: {…}, en: {…}, ja: {…} }` — 같은 키의 값을 세 언어 모두에서 바꿉니다 |
 | 색·글자 크기 | 맨 위 `:root` 의 색상 값, `--pad` 여백 값 |
 
